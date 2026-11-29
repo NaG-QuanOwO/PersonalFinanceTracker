@@ -28,15 +28,25 @@ public class BudgetRepository {
         return budgetDao.getBudgetByMonth(monthKey);
     }
 
+
     public void saveOrUpdateBudget(String monthKey, long limitAmount) {
+
+        Budget validatedBudget = new Budget(monthKey, limitAmount);
+
         AppDatabase.databaseWriteExecutor.execute(() -> {
-            Budget existing = budgetDao.getBudgetByMonthSync(monthKey);
+
+            Budget existing =
+                    budgetDao.getBudgetByMonthSync(monthKey);
+
             if (existing == null) {
-                Budget newBudget = new Budget(monthKey, limitAmount);
-                budgetDao.insert(newBudget);
+
+                budgetDao.insert(validatedBudget);
+
             } else {
+
                 existing.setLimitAmount(limitAmount);
                 budgetDao.update(existing);
+
             }
         });
     }

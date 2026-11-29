@@ -22,7 +22,7 @@ public class Transaction {
     private int categoryId;
 
     public Transaction(long amount, String note, long dateInMillis, int categoryId) {
-        this.amount = amount;
+        setAmount(amount);
         this.note = note;
         this.dateInMillis = dateInMillis;
         this.categoryId = categoryId;
@@ -41,9 +41,14 @@ public class Transaction {
     }
 
     public void setAmount(long amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException(
+                    "Transaction amount must be greater than 0"
+            );
+        }
+
         this.amount = amount;
     }
-
     public String getNote() {
         return note;
     }

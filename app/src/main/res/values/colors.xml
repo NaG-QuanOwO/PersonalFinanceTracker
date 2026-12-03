@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="budget_normal">#4CAF50</color>
+    <color name="budget_warning">#FF9800</color>
+    <color name="budget_danger">#F44336</color>
+    <color name="warning_bg_light">#FFF3E0</color>
+    <color name="danger_bg_light">#FFEBEE</color>
+    <color name="normal_bg_light">#E8F5E9</color>
 </resources>

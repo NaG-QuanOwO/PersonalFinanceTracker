@@ -1,6 +1,11 @@
 <resources>
     <string name="app_name">PersonalFinanceTracker</string>
 
+    <!-- Navigation Strings -->
+    <string name="nav_dashboard">Tổng quan</string>
+    <string name="nav_budget">Ngân sách</string>
+    <string name="nav_statistics">Thống kê</string>
+
     <!-- Dashboard Strings -->
     <string name="dashboard_header_title">Tổng quan tài chính</string>
     <string name="dashboard_header_subtitle">Theo dõi số dư và 5 giao dịch gần nhất</string>

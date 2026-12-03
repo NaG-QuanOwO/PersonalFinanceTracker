@@ -20,7 +20,7 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-@Database(entities = {Category.class, Budget.class, Transaction.class}, version = 1, exportSchema = false)
+@Database(entities = {Category.class, Budget.class, Transaction.class}, version = 2, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase{
     public abstract CategoryDao categoryDao();
     public abstract BudgetDao budgetDao();

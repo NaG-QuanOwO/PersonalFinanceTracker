@@ -8,10 +8,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.personalfinancetracker.R;
 import com.example.personalfinancetracker.data.model.Category;
+import com.example.personalfinancetracker.ui.dashboard.DashboardFragment;
+import com.example.personalfinancetracker.ui.statistics.StatisticsFragment;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
     private MainViewModel mainViewModel;
@@ -28,9 +32,7 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-
         mainViewModel = new ViewModelProvider(this).get(MainViewModel.class);
-
 
         mainViewModel.getAllCategories().observe(this, categories -> {
             Log.d(TAG, "==== KIỂM TRA DATABASE ====");
@@ -40,6 +42,31 @@ public class MainActivity extends AppCompatActivity {
                 Log.d(TAG, "Tên: " + cat.getName() + " | Loại: " + cat.getType());
             }
             Log.d(TAG, "===========================");
+        });
+
+        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        if (savedInstanceState == null) {
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragment_container, new DashboardFragment())
+                    .commit();
+        }
+
+        bottomNav.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            Fragment selectedFragment = null;
+            if (itemId == R.id.navigation_dashboard) {
+                selectedFragment = new DashboardFragment();
+            } else if (itemId == R.id.navigation_statistics) {
+                selectedFragment = new StatisticsFragment();
+            }
+
+            if (selectedFragment != null) {
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, selectedFragment)
+                        .commit();
+                return true;
+            }
+            return false;
         });
     }
 }

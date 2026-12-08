@@ -1,0 +1,103 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="false"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Tên danh mục -->
+        <TextView
+            android:id="@+id/tvCategoryNameLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@id/etCategoryName"
+            android:text="@string/category_name_label"
+            android:textColor="#1E293B"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etCategoryName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="@string/category_name_hint"
+            android:inputType="textCapSentences"
+            android:maxLength="50"
+            android:singleLine="true"
+            android:textColor="#1E293B"
+            android:textSize="16sp" />
+
+        <!-- Loại danh mục -->
+        <TextView
+            android:id="@+id/tvCategoryTypeLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/category_type_label"
+            android:textColor="#1E293B"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgDialogCategoryType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:checkedButton="@id/rbDialogExpense"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbDialogExpense"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="#2563EB"
+                android:text="@string/category_expense"
+                android:textColor="#1E293B" />
+
+            <RadioButton
+                android:id="@+id/rbDialogIncome"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="#2563EB"
+                android:text="@string/category_income"
+                android:textColor="#1E293B" />
+
+        </RadioGroup>
+
+        <!-- Chọn biểu tượng -->
+        <TextView
+            android:id="@+id/tvCategoryIconLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:labelFor="@id/spCategoryIcon"
+            android:text="@string/category_icon_label"
+            android:textColor="#1E293B"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spCategoryIcon"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:entries="@array/category_icon_labels" />
+
+        <TextView
+            android:id="@+id/tvCategoryDialogNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/category_dialog_note"
+            android:textColor="#64748B"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+</ScrollView>

@@ -6,11 +6,11 @@ package com.example.personalfinancetracker.ui.statistics;
  */
 public class CategoryStatItem {
     private final String categoryName;
-    private final double amount;
+    private final long amount;
     private final double percentage;
     private final String colorHex;
 
-    public CategoryStatItem(String categoryName, double amount, double percentage, String colorHex) {
+    public CategoryStatItem(String categoryName, long amount, double percentage, String colorHex) {
         this.categoryName = categoryName;
         this.amount = amount;
         this.percentage = percentage;
@@ -21,7 +21,7 @@ public class CategoryStatItem {
         return categoryName;
     }
 
-    public double getAmount() {
+    public long getAmount() {
         return amount;
     }
 

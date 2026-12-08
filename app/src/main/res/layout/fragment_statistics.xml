@@ -257,6 +257,14 @@
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
+                <com.example.personalfinancetracker.ui.statistics.PieChartView
+                    android:id="@+id/pieChartView"
+                    android:layout_width="160dp"
+                    android:layout_height="160dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp" />
+
                 <!-- Category List RecyclerView -->
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvCategoryStats"

@@ -39,6 +39,7 @@ public class DashboardFragment extends Fragment {
         initCurrencyFormatter();
         initRecyclerView();
         initViewModel();
+        initListeners();
     }
 
     private void initCurrencyFormatter() {
@@ -56,30 +57,38 @@ public class DashboardFragment extends Fragment {
     private void initViewModel() {
         viewModel = new ViewModelProvider(this).get(DashboardViewModel.class);
 
-        viewModel.getBalance().observe(getViewLifecycleOwner(), balance -> {
-            if (balance != null) {
-                String formatted = currencyFormatter.format(balance) + " ₫";
-                binding.tvBalanceAmount.setText(formatted);
+        viewModel.getMonthYearText().observe(getViewLifecycleOwner(), text -> {
+            if (text != null) {
+                binding.tvMonthYear.setText(text);
             }
+        });
+
+        viewModel.getBalance().observe(getViewLifecycleOwner(), balance -> {
+            long val = balance != null ? balance : 0L;
+            String formatted = currencyFormatter.format(val) + " ₫";
+            binding.tvBalanceAmount.setText(formatted);
         });
 
         viewModel.getTotalIncome().observe(getViewLifecycleOwner(), income -> {
-            if (income != null) {
-                String formatted = "+" + currencyFormatter.format(income) + " ₫";
-                binding.tvIncomeAmount.setText(formatted);
-            }
+            long val = income != null ? income : 0L;
+            String formatted = "+" + currencyFormatter.format(val) + " ₫";
+            binding.tvIncomeAmount.setText(formatted);
         });
 
         viewModel.getTotalExpense().observe(getViewLifecycleOwner(), expense -> {
-            if (expense != null) {
-                String formatted = "-" + currencyFormatter.format(expense) + " ₫";
-                binding.tvExpenseAmount.setText(formatted);
-            }
+            long val = expense != null ? expense : 0L;
+            String formatted = "-" + currencyFormatter.format(val) + " ₫";
+            binding.tvExpenseAmount.setText(formatted);
         });
 
         viewModel.getRecentTransactions().observe(getViewLifecycleOwner(), transactions -> {
             updateTransactionsList(transactions);
         });
+    }
+
+    private void initListeners() {
+        binding.btnPrevMonth.setOnClickListener(v -> viewModel.previousMonth());
+        binding.btnNextMonth.setOnClickListener(v -> viewModel.nextMonth());
     }
 
     private void updateTransactionsList(List<TransactionItem> list) {

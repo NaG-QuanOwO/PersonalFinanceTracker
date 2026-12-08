@@ -22,4 +22,6 @@
     <string name="statistics_empty_title">Không có dữ liệu trong tháng này</string>
     <string name="statistics_empty_subtitle">Vui lòng chuyển sang tháng khác hoặc thêm giao dịch mới</string>
     <string name="statistics_ratio_format">Chi tiêu chiếm %1$d%% tổng dòng tiền</string>
+    <string name="nav_dashboard">Tổng quan</string>
+    <string name="nav_statistics">Thống kê</string>
 </resources>

@@ -95,6 +95,20 @@ public class BudgetViewModel extends AndroidViewModel {
         updateMonth();
     }
 
+    public void setMonthAndYear(int year, int month) {
+        currentCalendar.set(Calendar.YEAR, year);
+        currentCalendar.set(Calendar.MONTH, month - 1);
+        updateMonth();
+    }
+
+    public int getCurrentYear() {
+        return currentCalendar.get(Calendar.YEAR);
+    }
+
+    public int getCurrentMonth() {
+        return currentCalendar.get(Calendar.MONTH) + 1;
+    }
+
     private void updateMonth() {
         String monthKey = monthKeyFormat.format(currentCalendar.getTime());
         String displayStr = monthDisplayFormat.format(currentCalendar.getTime());

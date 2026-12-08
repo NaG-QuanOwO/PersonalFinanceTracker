@@ -5,6 +5,7 @@
     <string name="nav_dashboard">Tổng quan</string>
     <string name="nav_budget">Ngân sách</string>
     <string name="nav_statistics">Thống kê</string>
+    <string name="dialog_month_year_title">Chọn Tháng &amp; Năm</string>
 
     <!-- Dashboard Strings -->
     <string name="dashboard_header_title">Tổng quan tài chính</string>

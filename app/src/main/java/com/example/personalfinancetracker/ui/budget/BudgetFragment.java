@@ -10,6 +10,7 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.NumberPicker;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -38,6 +39,7 @@ public class BudgetFragment extends Fragment {
     private ImageButton btnPrevMonth;
     private ImageButton btnNextMonth;
     private TextView tvCurrentMonth;
+    private LinearLayout layoutMonthSelector;
 
     private MaterialCardView cardBudgetOverview;
     private TextView tvBudgetLimit;
@@ -77,6 +79,7 @@ public class BudgetFragment extends Fragment {
         btnPrevMonth = view.findViewById(R.id.btn_prev_month);
         btnNextMonth = view.findViewById(R.id.btn_next_month);
         tvCurrentMonth = view.findViewById(R.id.tv_current_month);
+        layoutMonthSelector = view.findViewById(R.id.layout_month_selector);
 
         cardBudgetOverview = view.findViewById(R.id.card_budget_overview);
         tvBudgetLimit = view.findViewById(R.id.tv_budget_limit);
@@ -116,6 +119,9 @@ public class BudgetFragment extends Fragment {
     private void setupListeners() {
         btnPrevMonth.setOnClickListener(v -> viewModel.previousMonth());
         btnNextMonth.setOnClickListener(v -> viewModel.nextMonth());
+        if (layoutMonthSelector != null) {
+            layoutMonthSelector.setOnClickListener(v -> showMonthYearPickerDialog());
+        }
 
         btnSetBudget.setOnClickListener(v -> showSetBudgetDialog());
         btnCreateFirstBudget.setOnClickListener(v -> showSetBudgetDialog());
@@ -254,6 +260,39 @@ public class BudgetFragment extends Fragment {
         });
 
         dialog.show();
+    }
+
+    private void showMonthYearPickerDialog() {
+        if (getContext() == null) return;
+
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_month_year_picker, null);
+        NumberPicker pickerMonth = dialogView.findViewById(R.id.picker_month);
+        NumberPicker pickerYear = dialogView.findViewById(R.id.picker_year);
+
+        String[] monthNames = new String[12];
+        for (int i = 0; i < 12; i++) {
+            monthNames[i] = String.format(Locale.getDefault(), "Tháng %02d", (i + 1));
+        }
+        pickerMonth.setMinValue(1);
+        pickerMonth.setMaxValue(12);
+        pickerMonth.setDisplayedValues(monthNames);
+
+        int currentYear = viewModel.getCurrentYear();
+        pickerYear.setMinValue(1970);
+        pickerYear.setMaxValue(2100);
+
+        pickerMonth.setValue(viewModel.getCurrentMonth());
+        pickerYear.setValue(currentYear);
+
+        new MaterialAlertDialogBuilder(requireContext())
+                .setView(dialogView)
+                .setPositiveButton("Chọn", (dialog, which) -> {
+                    int selectedMonth = pickerMonth.getValue();
+                    int selectedYear = pickerYear.getValue();
+                    viewModel.setMonthAndYear(selectedYear, selectedMonth);
+                })
+                .setNegativeButton("Hủy", null)
+                .show();
     }
 
     private String formatCurrency(long amount) {

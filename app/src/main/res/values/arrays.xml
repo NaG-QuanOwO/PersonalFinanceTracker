@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tên hiển thị trong Spinner -->
+    <string-array name="category_icon_labels">
+        <item>Ăn uống</item>
+        <item>Di chuyển</item>
+        <item>Mua sắm</item>
+        <item>Học tập</item>
+        <item>Lương</item>
+        <item>Thưởng</item>
+        <item>Khác</item>
+    </string-array>
+
+    <!-- Giá trị lưu vào Category.iconName -->
+    <string-array name="category_icon_values">
+        <item>ic_food</item>
+        <item>ic_transport</item>
+        <item>ic_shopping</item>
+        <item>ic_education</item>
+        <item>ic_salary</item>
+        <item>ic_bonus</item>
+        <item>ic_other</item>
+    </string-array>
+</resources>

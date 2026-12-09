@@ -8,14 +8,19 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.personalfinancetracker.R;
 import com.example.personalfinancetracker.ui.budget.BudgetFragment;
+import com.example.personalfinancetracker.ui.category.CategoryFragment;
 import com.example.personalfinancetracker.ui.dashboard.DashboardFragment;
+import com.example.personalfinancetracker.ui.settings.SettingsFragment;
 import com.example.personalfinancetracker.ui.statistics.StatisticsFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
+
+    private MainViewModel mainViewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +34,8 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        mainViewModel = new ViewModelProvider(this).get(MainViewModel.class);
+
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
         bottomNav.setOnItemSelectedListener(item -> {
             Fragment selectedFragment = null;
@@ -39,6 +46,10 @@ public class MainActivity extends AppCompatActivity {
                 selectedFragment = new BudgetFragment();
             } else if (itemId == R.id.nav_statistics) {
                 selectedFragment = new StatisticsFragment();
+            } else if (itemId == R.id.nav_categories) {
+                selectedFragment = new CategoryFragment();
+            } else if (itemId == R.id.nav_settings) {
+                selectedFragment = new SettingsFragment();
             }
 
             if (selectedFragment != null) {

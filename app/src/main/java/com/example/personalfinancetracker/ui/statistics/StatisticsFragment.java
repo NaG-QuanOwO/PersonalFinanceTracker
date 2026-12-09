@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.example.personalfinancetracker.R;
 import com.example.personalfinancetracker.databinding.FragmentStatisticsBinding;
 
 import java.text.DecimalFormat;
@@ -64,29 +65,30 @@ public class StatisticsFragment extends Fragment {
         });
 
         viewModel.getMonthlyIncome().observe(getViewLifecycleOwner(), income -> {
-            if (income != null) {
-                String formatted = currencyFormatter.format(income) + " ₫";
-                binding.tvMonthlyIncome.setText(formatted);
-            }
+            long val = income != null ? income : 0L;
+            String formatted = currencyFormatter.format(val) + " ₫";
+            binding.tvMonthlyIncome.setText(formatted);
         });
 
         viewModel.getMonthlyExpense().observe(getViewLifecycleOwner(), expense -> {
-            if (expense != null) {
-                String formatted = currencyFormatter.format(expense) + " ₫";
-                binding.tvMonthlyExpense.setText(formatted);
-            }
+            long val = expense != null ? expense : 0L;
+            String formatted = currencyFormatter.format(val) + " ₫";
+            binding.tvMonthlyExpense.setText(formatted);
         });
 
         viewModel.getExpenseRatioPercent().observe(getViewLifecycleOwner(), ratio -> {
             if (ratio != null) {
                 binding.progressRatioBar.setProgress(ratio);
-                String ratioText = getString(com.example.personalfinancetracker.R.string.statistics_ratio_format, ratio);
+                String ratioText = getString(R.string.statistics_ratio_format, ratio);
                 binding.tvRatioLabel.setText(ratioText);
             }
         });
 
         viewModel.getCategoryStats().observe(getViewLifecycleOwner(), stats -> {
             updateCategoryStats(stats);
+            if (binding.pieChartView != null) {
+                binding.pieChartView.setData(stats);
+            }
         });
 
         viewModel.getHasData().observe(getViewLifecycleOwner(), hasData -> {

@@ -8,11 +8,11 @@ public class TransactionItem {
     private final String id;
     private final String title;
     private final String category;
-    private final double amount;
+    private final long amount;
     private final String date;
     private final boolean isIncome;
 
-    public TransactionItem(String id, String title, String category, double amount, String date, boolean isIncome) {
+    public TransactionItem(String id, String title, String category, long amount, String date, boolean isIncome) {
         this.id = id;
         this.title = title;
         this.category = category;
@@ -33,7 +33,7 @@ public class TransactionItem {
         return category;
     }
 
-    public double getAmount() {
+    public long getAmount() {
         return amount;
     }
 

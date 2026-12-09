@@ -5,7 +5,25 @@
     <string name="nav_dashboard">Tổng quan</string>
     <string name="nav_budget">Ngân sách</string>
     <string name="nav_statistics">Thống kê</string>
+    <string name="nav_categories">Danh mục</string>
+    <string name="nav_settings">Cài đặt</string>
     <string name="dialog_month_year_title">Chọn Tháng &amp; Năm</string>
+
+    <!-- Category dialog - TV3 -->
+    <string name="category_name_label">Tên danh mục</string>
+    <string name="category_name_hint">Ví dụ: Học tập</string>
+    <string name="category_type_label">Loại danh mục</string>
+    <string name="category_expense">Chi tiêu</string>
+    <string name="category_income">Thu nhập</string>
+    <string name="category_icon_label">Biểu tượng danh mục</string>
+    <string name="category_dialog_note">Danh mục đã có giao dịch sẽ không được đổi loại hoặc xóa.</string>
+
+    <!-- Category dialog buttons - TV3 -->
+    <string name="category_dialog_add_title">Thêm danh mục</string>
+    <string name="category_dialog_edit_title">Sửa danh mục</string>
+    <string name="category_save">Lưu</string>
+    <string name="category_cancel">Hủy</string>
+    <string name="category_name_required">Vui lòng nhập tên danh mục</string>
 
     <!-- Dashboard Strings -->
     <string name="dashboard_header_title">Tổng quan tài chính</string>

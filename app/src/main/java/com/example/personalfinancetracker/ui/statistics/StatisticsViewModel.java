@@ -1,31 +1,134 @@
 package com.example.personalfinancetracker.ui.statistics;
 
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.Transformations;
 
-import com.example.personalfinancetracker.ui.mock.MockDataProvider;
+import com.example.personalfinancetracker.data.model.CategorySummary;
+import com.example.personalfinancetracker.repository.TransactionRepository;
 
+import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
-public class StatisticsViewModel extends ViewModel {
+public class StatisticsViewModel extends AndroidViewModel {
+
+    private final TransactionRepository transactionRepository;
 
     private final MutableLiveData<Integer> selectedMonth = new MutableLiveData<>();
     private final MutableLiveData<Integer> selectedYear = new MutableLiveData<>();
     private final MutableLiveData<String> monthYearText = new MutableLiveData<>();
 
-    private final MutableLiveData<Double> monthlyIncome = new MutableLiveData<>();
-    private final MutableLiveData<Double> monthlyExpense = new MutableLiveData<>();
-    private final MutableLiveData<Integer> expenseRatioPercent = new MutableLiveData<>();
-    private final MutableLiveData<List<CategoryStatItem>> categoryStats = new MutableLiveData<>();
-    private final MutableLiveData<Boolean> hasData = new MutableLiveData<>();
+    private static class DateRange {
+        final long startTime;
+        final long endTime;
 
-    public StatisticsViewModel() {
-        // Mặc định chọn Tháng 10 năm 2023 (hoặc Tháng/Năm hiện tại)
-        int currentMonth = 10; // Tháng 10 theo dữ liệu mẫu
-        int currentYear = 2023;
+        DateRange(long startTime, long endTime) {
+            this.startTime = startTime;
+            this.endTime = endTime;
+        }
+    }
+
+    private final MutableLiveData<DateRange> dateRangeLiveData = new MutableLiveData<>();
+
+    private final LiveData<Long> monthlyIncome;
+    private final LiveData<Long> monthlyExpense;
+    private final LiveData<List<CategorySummary>> categorySummaries;
+
+    private final MediatorLiveData<Integer> expenseRatioPercent = new MediatorLiveData<>();
+    private final MediatorLiveData<List<CategoryStatItem>> categoryStats = new MediatorLiveData<>();
+    private final MediatorLiveData<Boolean> hasData = new MediatorLiveData<>();
+
+    private static final String[] COLOR_PALETTE = new String[]{
+            "#F59E0B", "#3B82F6", "#10B981", "#8B5CF6", "#EC4899", "#EF4444", "#14B8A6", "#F97316"
+    };
+
+    public StatisticsViewModel(@NonNull Application application) {
+        super(application);
+        transactionRepository = new TransactionRepository(application);
+
+        monthlyIncome = Transformations.switchMap(dateRangeLiveData, range ->
+                transactionRepository.getTotalAmountByTypeAndDateRange("INCOME", range.startTime, range.endTime)
+        );
+
+        monthlyExpense = Transformations.switchMap(dateRangeLiveData, range ->
+                transactionRepository.getTotalAmountByTypeAndDateRange("EXPENSE", range.startTime, range.endTime)
+        );
+
+        categorySummaries = Transformations.switchMap(dateRangeLiveData, range ->
+                transactionRepository.getCategorySummariesByDateRange(range.startTime, range.endTime)
+        );
+
+        setupMediators();
+
+        // Mặc định chọn tháng và năm hiện tại của thiết bị
+        Calendar now = Calendar.getInstance();
+        int currentMonth = now.get(Calendar.MONTH) + 1;
+        int currentYear = now.get(Calendar.YEAR);
         setMonthYear(currentMonth, currentYear);
+    }
+
+    private void setupMediators() {
+        expenseRatioPercent.addSource(monthlyIncome, income -> updateRatioAndHasData());
+        expenseRatioPercent.addSource(monthlyExpense, expense -> updateRatioAndHasData());
+
+        hasData.addSource(monthlyIncome, income -> updateRatioAndHasData());
+        hasData.addSource(monthlyExpense, expense -> updateRatioAndHasData());
+
+        categoryStats.addSource(categorySummaries, this::processCategorySummaries);
+    }
+
+    private void updateRatioAndHasData() {
+        Long inc = monthlyIncome.getValue();
+        Long exp = monthlyExpense.getValue();
+
+        long incomeVal = inc != null ? inc : 0L;
+        long expenseVal = exp != null ? exp : 0L;
+
+        long totalTurnover = incomeVal + expenseVal;
+        if (totalTurnover > 0) {
+            int ratio = (int) Math.round(((double) expenseVal / totalTurnover) * 100.0);
+            expenseRatioPercent.setValue(ratio);
+        } else {
+            expenseRatioPercent.setValue(0);
+        }
+
+        hasData.setValue(incomeVal > 0 || expenseVal > 0);
+    }
+
+    private void processCategorySummaries(List<CategorySummary> summaries) {
+        List<CategoryStatItem> statItems = new ArrayList<>();
+        if (summaries == null || summaries.isEmpty()) {
+            categoryStats.setValue(statItems);
+            return;
+        }
+
+        long totalExpenseAmount = 0L;
+        List<CategorySummary> expenseSummaries = new ArrayList<>();
+        for (CategorySummary summary : summaries) {
+            if ("EXPENSE".equalsIgnoreCase(summary.getType())) {
+                expenseSummaries.add(summary);
+                totalExpenseAmount += summary.getTotalAmount();
+            }
+        }
+
+        if (totalExpenseAmount > 0) {
+            int colorIndex = 0;
+            for (CategorySummary summary : expenseSummaries) {
+                double percentage = ((double) summary.getTotalAmount() / totalExpenseAmount) * 100.0;
+                String color = COLOR_PALETTE[colorIndex % COLOR_PALETTE.length];
+                colorIndex++;
+                statItems.add(new CategoryStatItem(summary.getCategoryName(), summary.getTotalAmount(), percentage, color));
+            }
+        }
+
+        categoryStats.setValue(statItems);
     }
 
     public void setMonthYear(int month, int year) {
@@ -35,12 +138,19 @@ public class StatisticsViewModel extends ViewModel {
         String text = String.format(Locale.getDefault(), "Tháng %02d, %d", month, year);
         monthYearText.setValue(text);
 
-        loadStatisticsData(month, year);
+        long startTime = getStartOfMonth(month, year);
+        long endTime = getEndOfMonth(month, year);
+        dateRangeLiveData.setValue(new DateRange(startTime, endTime));
     }
 
     public void previousMonth() {
-        int m = selectedMonth.getValue() != null ? selectedMonth.getValue() : 10;
-        int y = selectedYear.getValue() != null ? selectedYear.getValue() : 2023;
+        Integer m = selectedMonth.getValue();
+        Integer y = selectedYear.getValue();
+        if (m == null || y == null) {
+            Calendar now = Calendar.getInstance();
+            m = now.get(Calendar.MONTH) + 1;
+            y = now.get(Calendar.YEAR);
+        }
 
         m--;
         if (m < 1) {
@@ -51,8 +161,13 @@ public class StatisticsViewModel extends ViewModel {
     }
 
     public void nextMonth() {
-        int m = selectedMonth.getValue() != null ? selectedMonth.getValue() : 10;
-        int y = selectedYear.getValue() != null ? selectedYear.getValue() : 2023;
+        Integer m = selectedMonth.getValue();
+        Integer y = selectedYear.getValue();
+        if (m == null || y == null) {
+            Calendar now = Calendar.getInstance();
+            m = now.get(Calendar.MONTH) + 1;
+            y = now.get(Calendar.YEAR);
+        }
 
         m++;
         if (m > 12) {
@@ -62,49 +177,41 @@ public class StatisticsViewModel extends ViewModel {
         setMonthYear(m, y);
     }
 
-    /**
-     * Tải dữ liệu thống kê theo Tháng/Năm.
-     * Tránh triệt để lỗi chia cho 0 và xử lý trường hợp không có dữ liệu.
-     * Khi tích hợp TV1, hàm này sẽ gọi Repository.
-     */
-    private void loadStatisticsData(int month, int year) {
-        double income = MockDataProvider.getMockMonthlyIncome(month, year);
-        double expense = MockDataProvider.getMockMonthlyExpense(month, year);
-        List<CategoryStatItem> stats = MockDataProvider.getMockCategoryStats(month, year);
+    private static long getStartOfMonth(int month, int year) {
+        Calendar cal = Calendar.getInstance();
+        cal.clear();
+        cal.set(Calendar.YEAR, year);
+        cal.set(Calendar.MONTH, month - 1);
+        cal.set(Calendar.DAY_OF_MONTH, 1);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        return cal.getTimeInMillis();
+    }
 
-        // Trường hợp không có dữ liệu giao dịch cho tháng 11, 12... (để test empty state)
-        if (month > 10 && year == 2023) {
-            income = 0.0;
-            expense = 0.0;
-            stats.clear();
-        }
-
-        monthlyIncome.setValue(income);
-        monthlyExpense.setValue(expense);
-        categoryStats.setValue(stats);
-
-        // Đảm bảo an toàn, phòng tránh lỗi chia cho 0 (Divide-by-zero safety)
-        double totalTurnover = income + expense;
-        if (totalTurnover > 0) {
-            int ratio = (int) Math.round((expense / totalTurnover) * 100.0);
-            expenseRatioPercent.setValue(ratio);
-        } else {
-            expenseRatioPercent.setValue(0);
-        }
-
-        boolean dataAvailable = (income > 0 || expense > 0 || (stats != null && !stats.isEmpty()));
-        hasData.setValue(dataAvailable);
+    private static long getEndOfMonth(int month, int year) {
+        Calendar cal = Calendar.getInstance();
+        cal.clear();
+        cal.set(Calendar.YEAR, year);
+        cal.set(Calendar.MONTH, month - 1);
+        cal.set(Calendar.DAY_OF_MONTH, cal.getActualMaximum(Calendar.DAY_OF_MONTH));
+        cal.set(Calendar.HOUR_OF_DAY, 23);
+        cal.set(Calendar.MINUTE, 59);
+        cal.set(Calendar.SECOND, 59);
+        cal.set(Calendar.MILLISECOND, 999);
+        return cal.getTimeInMillis();
     }
 
     public LiveData<String> getMonthYearText() {
         return monthYearText;
     }
 
-    public LiveData<Double> getMonthlyIncome() {
+    public LiveData<Long> getMonthlyIncome() {
         return monthlyIncome;
     }
 
-    public LiveData<Double> getMonthlyExpense() {
+    public LiveData<Long> getMonthlyExpense() {
         return monthlyExpense;
     }
 

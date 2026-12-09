@@ -53,4 +53,31 @@ public class BudgetViewModelTest {
         assertEquals(200_000, overAmount);
         assertEquals(BudgetViewModel.WarningStatus.OVER_BUDGET, calculateStatus(limit, spent));
     }
+
+    @Test
+    public void testExact80PercentThreshold() {
+        long limit = 10_000_000;
+        long spent = 8_000_000;
+
+        assertEquals(80, calculatePercentage(limit, spent));
+        assertEquals(BudgetViewModel.WarningStatus.WARNING_80, calculateStatus(limit, spent));
+    }
+
+    @Test
+    public void testExact100PercentThreshold() {
+        long limit = 10_000_000;
+        long spent = 10_000_000;
+
+        assertEquals(100, calculatePercentage(limit, spent));
+        assertEquals(BudgetViewModel.WarningStatus.WARNING_80, calculateStatus(limit, spent));
+    }
+
+    @Test
+    public void testZeroLimitHandling() {
+        long limit = 0;
+        long spent = 500_000;
+
+        assertEquals(0, calculatePercentage(limit, spent));
+        assertEquals(BudgetViewModel.WarningStatus.NORMAL, calculateStatus(limit, spent));
+    }
 }

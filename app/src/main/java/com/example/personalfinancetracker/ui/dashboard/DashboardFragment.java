@@ -1,5 +1,6 @@
 package com.example.personalfinancetracker.ui.dashboard;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,7 +12,10 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.example.personalfinancetracker.R;
 import com.example.personalfinancetracker.databinding.FragmentDashboardBinding;
+import com.example.personalfinancetracker.ui.transaction.AddTransactionActivity;
+import com.example.personalfinancetracker.ui.transaction.TransactionListFragment;
 
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
@@ -89,6 +93,18 @@ public class DashboardFragment extends Fragment {
     private void initListeners() {
         binding.btnPrevMonth.setOnClickListener(v -> viewModel.previousMonth());
         binding.btnNextMonth.setOnClickListener(v -> viewModel.nextMonth());
+
+        binding.tvViewAllTransactions.setOnClickListener(v ->
+                requireActivity().getSupportFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.fragment_container, new TransactionListFragment())
+                        .addToBackStack(null)
+                        .commit());
+
+        binding.btnAddTransactionQuick.setOnClickListener(v -> {
+            Intent intent = new Intent(requireContext(), AddTransactionActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void updateTransactionsList(List<TransactionItem> list) {

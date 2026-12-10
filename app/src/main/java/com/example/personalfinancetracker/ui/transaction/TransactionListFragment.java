@@ -134,8 +134,8 @@ public class TransactionListFragment extends Fragment {
         View dialogView = LayoutInflater.from(requireContext())
                 .inflate(R.layout.dialog_month_year_picker, null);
 
-        NumberPicker npMonth = dialogView.findViewById(R.id.np_month);
-        NumberPicker npYear = dialogView.findViewById(R.id.np_year);
+        NumberPicker npMonth = dialogView.findViewById(R.id.picker_month);
+        NumberPicker npYear = dialogView.findViewById(R.id.picker_year);
 
         Calendar now = Calendar.getInstance();
         int currentMonth = viewModel.getSelectedMonth().getValue() != null

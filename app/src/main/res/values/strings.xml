@@ -46,4 +46,38 @@
     <string name="statistics_empty_title">Không có dữ liệu trong tháng này</string>
     <string name="statistics_empty_subtitle">Vui lòng chuyển sang tháng khác hoặc thêm giao dịch mới</string>
     <string name="statistics_ratio_format">Chi tiêu chiếm %1$d%% tổng dòng tiền</string>
+
+    <!-- Transaction Strings -->
+    <string name="transaction_list_title">Quản lý giao dịch</string>
+    <string name="transaction_list_subtitle">Theo dõi, lọc và cập nhật thu chi</string>
+    <string name="transaction_add_title">Thêm giao dịch</string>
+    <string name="transaction_edit_title">Sửa giao dịch</string>
+    <string name="transaction_detail_title">Chi tiết giao dịch</string>
+    <string name="transaction_back">Quay lại</string>
+    <string name="transaction_prev_month">Tháng trước</string>
+    <string name="transaction_next_month">Tháng sau</string>
+    <string name="transaction_filter_all">Tất cả</string>
+    <string name="transaction_type_label">Loại giao dịch</string>
+    <string name="transaction_amount_label">Số tiền</string>
+    <string name="transaction_category_label">Danh mục</string>
+    <string name="transaction_date_label">Ngày giao dịch</string>
+    <string name="transaction_note_label">Ghi chú (tùy chọn)</string>
+    <string name="transaction_save">Lưu giao dịch</string>
+    <string name="transaction_update">Cập nhật giao dịch</string>
+    <string name="transaction_delete">Xóa giao dịch</string>
+    <string name="transaction_edit">Sửa</string>
+    <string name="transaction_close">Đóng</string>
+    <string name="transaction_empty_title">Chưa có giao dịch nào</string>
+    <string name="transaction_empty_subtitle">Nhấn nút + để thêm giao dịch mới trong tháng này</string>
+    <string name="transaction_no_note">Không có ghi chú</string>
+    <string name="transaction_view_all">Xem tất cả</string>
+    <string name="transaction_error_amount_required">Vui lòng nhập số tiền</string>
+    <string name="transaction_error_amount_invalid">Số tiền phải là số nguyên dương lớn hơn 0</string>
+    <string name="transaction_error_category_required">Vui lòng chọn danh mục</string>
+    <string name="transaction_error_no_category">Chưa có danh mục phù hợp. Vui lòng tạo danh mục trước.</string>
+    <string name="transaction_delete_confirm_title">Xác nhận xóa</string>
+    <string name="transaction_delete_confirm_message">Bạn có chắc chắn muốn xóa giao dịch này không?</string>
+    <string name="transaction_saved_success">Đã lưu giao dịch</string>
+    <string name="transaction_updated_success">Đã cập nhật giao dịch</string>
+    <string name="transaction_deleted_success">Đã xóa giao dịch</string>
 </resources>

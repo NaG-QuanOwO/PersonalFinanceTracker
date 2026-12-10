@@ -14,6 +14,9 @@ import com.example.personalfinancetracker.data.model.Budget;
 import com.example.personalfinancetracker.data.model.Category;
 import com.example.personalfinancetracker.data.model.Transaction;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -51,11 +54,11 @@ public abstract class AppDatabase extends RoomDatabase{
             super.onCreate(db);
 
             databaseWriteExecutor.execute(() -> {
-                CategoryDao dao = INSTANCE.categoryDao();
+                CategoryDao categoryDao = INSTANCE.categoryDao();
 
-                dao.insert(new Category("Ăn uống", "EXPENSE", "ic_food"));
-                dao.insert(new Category("Tiền lương", "INCOME", "ic_salary"));
-                dao.insert(new Category("Mua sắm", "EXPENSE", "ic_shopping"));
+                categoryDao.insert(new Category("Ăn uống", "EXPENSE", "ic_food"));
+                categoryDao.insert(new Category("Tiền lương", "INCOME", "ic_salary"));
+                categoryDao.insert(new Category("Mua sắm", "EXPENSE", "ic_shopping"));
             });
         }
     };

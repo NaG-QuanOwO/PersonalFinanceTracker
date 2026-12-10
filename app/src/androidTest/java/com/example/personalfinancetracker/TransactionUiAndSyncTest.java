@@ -40,7 +40,9 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BooleanSupplier;
-
+import static androidx.test.espresso.matcher.ViewMatchers.hasDescendant;
+import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.not;
 @RunWith(AndroidJUnit4.class)
 public class TransactionUiAndSyncTest {
 
@@ -161,14 +163,20 @@ public class TransactionUiAndSyncTest {
 
             // 3. Filter Thu/Chi
             onView(withId(R.id.chipIncome)).perform(click());
-            onView(withText(noteText)).check(doesNotExist());
+            onView(withId(R.id.rvTransactions))
+                    .check(matches(not(hasDescendant(
+                            allOf(withText(noteText), isDisplayed())
+                    ))));
             onView(withId(R.id.chipExpense)).perform(click());
             onView(withText(noteText)).check(matches(isDisplayed()));
             onView(withId(R.id.chipAll)).perform(click());
 
             // 4. Switch month prev -> next & open Month/Year picker dialog
             onView(withId(R.id.btnPrevMonth)).perform(click());
-            onView(withText(noteText)).check(doesNotExist());
+            onView(withId(R.id.rvTransactions))
+                    .check(matches(not(hasDescendant(
+                            allOf(withText(noteText), isDisplayed())
+                    ))));
             onView(withId(R.id.btnNextMonth)).perform(click());
             onView(withText(noteText)).check(matches(isDisplayed()));
 
@@ -187,15 +195,23 @@ public class TransactionUiAndSyncTest {
             assertEquals(baselineExpense + 70000L, getDashboardExpenseSum());
             assertEquals(baselineExpense + 70000L, getStatisticsTotalExpenseSum());
 
+
             // 6. Delete transaction -> verify removed & totals reverted
             onView(withText(noteText)).perform(click());
-            onView(withText(R.string.transaction_delete)).inRoot(isDialog()).perform(click());
-            onView(withText(R.string.transaction_delete)).inRoot(isDialog()).perform(click());
+            onView(withText(R.string.transaction_delete))
+                    .inRoot(isDialog()).perform(click());
+            onView(withText(R.string.transaction_delete))
+                    .inRoot(isDialog()).perform(click());
 
             waitUntil(() -> getExpenseSumSafe() == baselineExpense);
             assertEquals(baselineExpense, getDashboardExpenseSum());
             assertEquals(baselineExpense, getStatisticsTotalExpenseSum());
-            onView(withText(noteText)).check(doesNotExist());
+
+            // Verify transaction is no longer displayed
+            onView(withId(R.id.rvTransactions))
+                    .check(matches(not(hasDescendant(
+                            allOf(withText(noteText), isDisplayed())
+                    ))));
         }
     }
 

@@ -116,19 +116,24 @@ public class TransactionListFragment extends Fragment {
         });
     }
 
+
     private void updateTransactionsList(List<TransactionDisplayItem> list) {
         int count = list != null ? list.size() : 0;
+
         binding.tvTransactionCount.setText(count + " giao dịch");
 
-        if (list == null || list.isEmpty()) {
+        // Luôn cập nhật Adapter, kể cả khi danh sách rỗng
+        adapter.setItems(list);
+
+        if (count == 0) {
             binding.rvTransactions.setVisibility(View.GONE);
             binding.layoutEmptyTransactions.setVisibility(View.VISIBLE);
         } else {
             binding.layoutEmptyTransactions.setVisibility(View.GONE);
             binding.rvTransactions.setVisibility(View.VISIBLE);
-            adapter.setItems(list);
         }
     }
+
 
     private void showMonthYearPickerDialog() {
         View dialogView = LayoutInflater.from(requireContext())
